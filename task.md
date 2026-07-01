@@ -1,0 +1,137 @@
+# ResumeAI Frontend Workspace Skeleton Checklist
+
+- [x] Create React + Vite frontend skeleton using Javascript
+- [x] Configure Tailwind CSS v4 in `vite.config.js` and `index.css`
+- [x] Setup workspace directory structure only:
+  - [x] `frontend/src/components/` (UI Components placeholder)
+  - [x] `frontend/src/pages/` (Pages placeholder)
+  - [x] `frontend/src/services/` (API client / Services placeholder)
+  - [x] `frontend/src/assets/` (Static Assets placeholder)
+- [x] Create Resume Upload Component:
+  - [x] Drag-and-drop upload logic (with active state styles)
+  - [x] File browsing selector trigger
+  - [x] Selected file details panel (with file deletion/clear handler)
+  - [x] Clean Tailwind styles with blue accents
+- [x] Connect Upload Component to Backend Endpoint:
+  - [x] Installed `axios` dependency in frontend
+  - [x] Implemented [`src/services/api.js`](file:///c:/Users/Khalid-Mehmood/Documents/ResumeAI/frontend/src/services/api.js) client
+  - [x] Formulated upload request to POST `/api/analyze` using FormData payloads
+  - [x] Added `loading`, `error`, and `report` hooks inside main layout state
+  - [x] Displays a code inspector presenting the API response JSON structure
+- [x] Premium Landing Page Enhancements:
+  - [x] Added custom loading spinner overlays in [`ResumeUpload.jsx`](file:///c:/Users/Khalid-Mehmood/Documents/ResumeAI/frontend/src/components/ResumeUpload.jsx)
+  - [x] Disabled upload button and input forms during analysis
+  - [x] Displays the exact text "Analyzing your resume..." with a spinner
+  - [x] Added decorative top-radial backdrop blur glows to [`App.jsx`](file:///c:/Users/App.jsx)
+  - [x] Designed a clean, premium product highlights section with 3 diagnostic feature cards
+- [x] Create ATS Score Card Component:
+  - [x] Designed [`ScoreCard.jsx`](file:///c:/Users/ScoreCard.jsx)
+  - [x] Built circular SVG progress gauge with custom radius and offsets
+  - [x] Dynamic color statuses and review descriptions based on rating levels
+  - [x] Full mobile, tablet, and desktop responsiveness
+- [x] Create Resume Summary Card Component:
+  - [x] Designed [`ResumeSummary.jsx`](file:///c:/Users/ResumeSummary.jsx)
+  - [x] Displays the AI overall_summary text with clean layout
+  - [x] Elegant icon branding header
+- [x] Create Resume Skills Card Component:
+  - [x] Designed [`ResumeSkills.jsx`](file:///c:/Users/ResumeSkills.jsx)
+  - [x] Displays matching skills as green badges with check icons
+  - [x] Displays missing keywords as blue badges with add icons
+- [x] Create Resume Strengths and Weaknesses Card Component:
+  - [x] Designed [`ResumeFeedback.jsx`](file:///c:/Users/ResumeFeedback.jsx)
+  - [x] Renders checkmark strengths list and crossed weaknesses list
+  - [x] Dual-column layout on larger screens
+- [x] Create Recommendations Card Component:
+  - [x] Designed [`ResumeRecommendations.jsx`](file:///c:/Users/ResumeRecommendations.jsx)
+  - [x] Maps over recommendations and renders each string inside its own card
+  - [x] Steps index indicators and blue hover borders
+- [x] Create Results Page Dashboard:
+  - [x] Designed [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx)
+  - [x] Arranged all components in grid layouts
+  - [x] Integrated active file headers and dynamic reset controls
+- [x] Upgrade Error Handling Routines:
+  - [x] Blocked unsupported extensions early (PDF and DOCX only)
+  - [x] Added content checks for zero-byte empty documents
+  - [x] Handles axios server offline failures (ERR_NETWORK) with active setup alerts
+  - [x] Parses FastAPI detail payloads for custom backend constraints
+- [x] Polish Overall UI and Spacing:
+  - [x] Configured consistent premium shadow tokens (`shadow-premium` / `shadow-premium-hover`)
+  - [x] Aligned border radius tokens (`rounded-2xl` and `rounded-3xl` cards)
+  - [x] Smooth fadeInUp transitions on page render
+  - [x] Adjusted font smoothing and alignment across layouts
+- [x] Refactor Routing Navigation System:
+  - [x] Installed `react-router-dom`
+  - [x] Declared `/`, `/results`, and `/about` paths in `App.jsx`
+  - [x] Moved main views into modular pages (`Landing.jsx`, `Results.jsx`, `About.jsx`)
+  - [x] Connected features link search parameters and local `useEffect` to scroll smoothly when returning to landing page
+- [x] Implement Multi-Mode Analysis Pydantic Schemas:
+  - [x] Implemented [`analysis.py`](file:///c:/Users/analysis.py) Pydantic schemas.
+  - [x] Created `ResumeQualityBreakdown` and `ATSMatchBreakdown` models.
+  - [x] Linked custom optional components for both modes.
+- [x] Update Analyze Endpoint for Multi-Mode:
+  - [x] Modified [`analyze.py`](file:///c:/Users/analyze.py) to receive optional Form field `job_description`.
+  - [x] Automatically flags `analysis_type` to `resume_quality` or `ats_match`.
+  - [x] Forwards both parameters to the Gemini service.
+- [x] Implement Gemini Multi-Mode Prompts:
+  - [x] Branch prompt generation on `analysis_type`.
+  - [x] Formulated quality analysis prompt targeting formatting, grammar, verbs, and organization metrics.
+  - [x] Formulated match prompt targeting JD keyword density, skill fit, and credentials alignment.
+- [x] Upgrade Gemini Response Parsing:
+  - [x] Added codeblock delimiters stripping logic in [`gemini_service.py`](file:///c:/Users/gemini_service.py).
+  - [x] Catches JSON decode faults to raise clear parser exceptions.
+  - [x] Integrates Pydantic `ValidationError` exception mapping.
+- [x] Add Job Description Input to Landing Page:
+  - [x] Added `jobDescription` state variable in [`Landing.jsx`](file:///c:/Users/Landing.jsx).
+  - [x] Renders multiline textarea with responsive label and placeholder below `ResumeUpload` component.
+  - [x] Form fields lock/disable while loading.
+- [x] Integrate Job Description inside API Request:
+  - [x] Updated [`api.js`](file:///c:/Users/api.js) `fn_analyze_resume` signature to receive `jobDescription`.
+  - [x] Appends value to `FormData` as `job_description` if non-empty.
+  - [x] Connected [`Landing.jsx`](file:///c:/Users/Landing.jsx) upload handler to supply local `jobDescription` state.
+- [x] Update Score Card Label by Mode:
+  - [x] Modified [`ScoreCard.jsx`](file:///c:/Users/ScoreCard.jsx) to receive `analysisType`/`analysis_type` parameter.
+  - [x] Renders "ATS Match Score" or "Resume Quality Score" based on state value.
+  - [x] Updated [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx) to pass the parameter.
+- [x] Implement Quality Audit Layout in Results Page:
+  - [x] Modified [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx) to check for `resume_quality` analysis type.
+  - [x] Renders transparent, detailed Score Breakdown card lists with weights, score percentages, and text justifications.
+  - [x] Renders section completeness status audit grid.
+  - [x] Displays dedicated panels detailing grammar issues and visual formatting/layout feedback.
+- [x] Upgrade Backend Model target:
+  - [x] Switched generator call model from `gemini-1.5-flash` to `gemini-2.5-flash` inside [`gemini_service.py`](file:///c:/Users/gemini_service.py).
+- [x] Implement ATS Match Layout in Results Page:
+  - [x] Added `ats_match` rendering block in [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx).
+  - [x] Displays custom ATS compatibility score breakdown grids.
+  - [x] Renders the Overall Match Summary.
+  - [x] Displays keywords (matching and missing) and skills (matching and missing) using badges.
+  - [x] Renders detailed matching descriptions for candidate Experience and Experience/Education fit.
+- [x] Create Reusable Score Breakdown Component:
+  - [x] Implemented [`ScoreBreakdown.jsx`](file:///c:/Users/ScoreBreakdown.jsx).
+  - [x] Encapsulated weighting parameters, scores, and justifications.
+  - [x] Refactored [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx) to reuse the component for both modes.
+- [x] Make Loader Description Text Dynamic:
+  - [x] Modified [`ResumeUpload.jsx`](file:///c:/Users/ResumeUpload.jsx) to accept dynamic `loadingText` prop value.
+  - [x] Modified [`Landing.jsx`](file:///c:/Users/Landing.jsx) to compute `loadingText` based on Job Description presence and pass it.
+- [x] Polish Frontend Error Handling:
+  - [x] Refined error boundary catches inside [`Landing.jsx`](file:///c:/Users/Landing.jsx) handling file format validity, file content byte-sizes, axios offline server configurations, Gemini API errors, and schema validation crashes.
+- [x] Refactor Primary Quality & Optional Match Workflow:
+  - [x] Refactored schemas in [`analysis.py`](file:///c:/Users/analysis.py) adding `ats_available` and `ats_warning`.
+  - [x] Formulated JD semantic validation function in [`gemini_service.py`](file:///c:/Users/gemini_service.py) assessing content parameters (length > 50 words & contains key indicator words like skills, experience, education, responsibilities).
+  - [x] Rewrote prompt branching to always execute primary Resume Quality and only attach optional ATS Match audits if valid.
+  - [x] Updated [`ResumeResults.jsx`](file:///c:/Users/ResumeResults.jsx) to always show Resume Quality details, map warnings in alert slots, and only show ATS match panels conditionally via `report.ats_available`.
+  - [x] Removed formula calculations from [`ScoreBreakdown.jsx`](file:///c:/Users/ScoreBreakdown.jsx).
+- [x] Align Score Card Text Boundaries:
+  - [x] Modified description condition thresholds in [`ScoreCard.jsx`](file:///c:/Users/ScoreCard.jsx) to align with color limits (90/75/60).
+- [x] Create Architectural Review Report:
+  - [x] Implemented [`architectural_review.md`](file:///C:/Users/Khalid-Mehmood/.gemini/antigravity/brain/4c75044b-da1e-4edf-ba19-30555153a47b/architectural_review.md) evaluating FastAPI event loop concerns, logic bleed, API endpoint design, global state recommendations, and component scaling.
+- [x] Create Edge Case Audit Report:
+  - [x] Implemented [`edge_case_audit.md`](file:///C:/Users/Khalid-Mehmood/.gemini/antigravity/brain/4c75044b-da1e-4edf-ba19-30555153a47b/edge_case_audit.md) assessing document corruptions, size limits, API timeouts, invalid LLM responses, and network interruptions.
+- [x] Apply Senior Architecture Recommendations:
+  - [x] Refactored [`analyze.py`](file:///c:/Users/analyze.py) to wrap CPU-bound document text parsing in `anyio.to_thread.run_sync` worker threads, keeping the ASGI event-loop free to serve concurrent user traffic.
+- [x] Create Production Readiness Report:
+  - [x] Implemented [`production_readiness_audit.md`](file:///C:/Users/Khalid-Mehmood/.gemini/antigravity/brain/4c75044b-da1e-4edf-ba19-30555153a47b/production_readiness_audit.md) grading code quality, UX, integration parameters, and listing key security/rate-limiting requirements before full production launch.
+- [x] Create Pull Request Review:
+  - [x] Implemented [`pull_request_review.md`](file:///C:/Users/Khalid-Mehmood/.gemini/antigravity/brain/4c75044b-da1e-4edf-ba19-30555153a47b/pull_request_review.md) categorizing project concerns into Critical, High, Medium, and Low buckets for production readiness.
+- [x] Create Logical Correctness Audit Report:
+  - [x] Implemented [`logical_correctness_report.md`](file:///C:/Users/Khalid-Mehmood/.gemini/antigravity/brain/4c75044b-da1e-4edf-ba19-30555153a47b/logical_correctness_report.md) evaluating scores, metric bindings, conditional blocks, hook usages, and runtime safety.
+- [x] Verify project compilation success via production build pipeline
